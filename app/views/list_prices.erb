@@ -1,0 +1,81 @@
+<div class="content">
+      <!-- Filtros -->
+      <div class="container">
+        <div class="row">
+          <form class="row g-3">
+            <div class="col-md-2">
+              <label for="rental_location" class="form-label">Sucursal</label>
+              <select name="rental_location" id="rental_location" class="form-select" onchange="onRentalLocationChange()">
+                <option value="">Seleccione una sucursal</option>
+                <% @rental_locations.each do |location| %>
+                  <option value="<%= location.id %>"><%= location.name %></option>
+                <% end %>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label for="rate_type" class="form-label">Tipo de tarifa</label>
+              <select name="rate_type" id="rate_type" class="form-select" disabled onchange="onRateTypeChange()">
+                <option value="">Seleccione un tipo de tarifa</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label for="season_definition_id" class="form-label">Grupo de temporadas</label>
+              <select name="season_definition_id" id="season_definition_id" class="form-select" disabled onchange="onSeasonDefinitionChange()">
+                <option value="">Tarifas sin temporadas</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label for="season_id" class="form-label">Temporada</label>
+              <select name="season_id" id="season_id" class="form-select" disabled onchange="onSeasonChange()">
+                <option value="">Seleccione la temporada</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label for="unit" class="form-label">Duración</label>
+              <select name="unit" id="unit" class="form-select" disabled>
+                <option value="days">Días</option>
+                <option value="hours">Horas</option>
+                <option value="minutes">Minutos</option>
+              </select>
+            </div>
+            <div class="col-md-1">
+              <button type="button" id="load_prices_btn" class="btn btn-primary w-100" style="margin-top: 32px;" disabled onclick="loadPrices()">Filtrar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <hr>
+      <!-- Tabla con las tarifas -->
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <table id="prices_table" class="table table-hover">
+              <thead>
+                <tr>
+                  <th scope="col">Categoría</th>
+                  <th scope="col" class="text-end">1</th>
+                  <th scope="col" class="text-end">2</th>
+                  <th scope="col" class="text-end">4</th>
+                  <th scope="col" class="text-end">8</th>
+                  <th scope="col" class="text-end">15</th>
+                  <th scope="col" class="text-end">30</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="7" class="text-center text-muted">Seleccione los filtros y haga clic en "Filtrar" para cargar los precios</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- Acciones -->
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <button class="btn btn-secondary w-100" onclick="importData()">Importar</button>
+          </div>
+        </div>
+      </div> 
+</div>
