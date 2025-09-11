@@ -21,8 +21,6 @@ module UseCase
       #
       # Perform the use case
       #
-      # @param [Hash] params
-      #
       # @return [Result]
       #
       def perform(params)
@@ -40,7 +38,7 @@ module UseCase
         end
 
         data = self.load_data
-        @logger.info "ListRentalLocationsUseCase - execute - data: #{data.inspect}"
+        @logger.info "ListRentalLocationsUseCase - execute - loaded #{data.length} rental locations"
 
         # Return the result
         return Result.new(success?: true, authorized?: true, data: data)
@@ -56,7 +54,7 @@ module UseCase
       end
 
       #
-      # Process the parameters
+      # Process the parameters - no validation needed
       #
       # @return [Hash]
       #
