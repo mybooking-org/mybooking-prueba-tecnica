@@ -1,0 +1,161 @@
+<div class="container-fluid d-flex justify-content-center mt-4">
+  <div class="row w-100 justify-content-center">
+    <div class="col-12 col-lg-10 col-xl-8">
+      <div class="text-center mb-4">
+        <h1 class="mb-4">Listado de Tarifas</h1>
+      </div>
+      
+      <div id="error-alert" class="alert alert-danger d-none" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        <span id="error-message"></span>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-10 col-xl-8">
+          <div class="card shadow-lg" id="pricing-filters-card">
+            <div class="card-header">
+              <h5 class="card-title mb-0" id="step-title">Selecciona una sucursal</h5>
+              <div class="progress mt-2" style="height: 8px;">
+                <div class="progress-bar" role="progressbar" id="progress-bar" style="width: 20%" aria-valuenow="1" aria-valuemin="0" aria-valuemax="5"></div>
+              </div>
+            </div>
+            <div class="card-body" style="min-height: 120px;">
+              <div id="completed-selections" class="mb-3 d-none">
+                <div class="d-flex flex-wrap gap-2 mb-3" id="selections-badges"></div>
+                <hr>
+              </div>
+              
+              <div id="step-1" class="mb-3">
+                <label for="rental-location" class="form-label">Sucursal</label>
+                <select id="rental-location" class="form-select">
+                  <option value="">Selecciona una sucursal</option>
+                </select>
+                <div id="rental-location-loading" class="spinner-border spinner-border-sm mt-2 d-none" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+
+              <div id="step-2" class="mb-3 d-none">
+                <label for="rate-type" class="form-label">Rate Type</label>
+                <select id="rate-type" class="form-select">
+                  <option value="">Selecciona un tipo de tarifa</option>
+                </select>
+                <div id="rate-type-loading" class="spinner-border spinner-border-sm mt-2 d-none" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+
+              <div id="step-3" class="mb-3 d-none">
+                <label for="season-definition" class="form-label">Season Definition</label>
+                <select id="season-definition" class="form-select">
+                  <option value="">Selecciona un grupo de temporadas</option>
+                  <option value="none">Sin Temporadas</option>
+                </select>
+                <div id="season-definition-loading" class="spinner-border spinner-border-sm mt-2 d-none" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+
+              <div id="step-4" class="mb-3 d-none">
+                <label for="season" class="form-label">Season</label>
+                <select id="season" class="form-select">
+                  <option value="">Selecciona una temporada</option>
+                </select>
+                <div id="season-loading" class="spinner-border spinner-border-sm mt-2 d-none" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+
+              <div id="step-5" class="mb-3 d-none">
+                <label for="unit" class="form-label">Unit</label>
+                <select id="unit" class="form-select">
+                  <option value="">Selecciona una unidad</option>
+                </select>
+                <div id="unit-loading" class="spinner-border spinner-border-sm mt-2 d-none" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+              <div>
+                <button type="button" class="btn btn-outline-secondary" id="reset-btn">
+                  <i class="bi bi-arrow-clockwise me-2"></i>Reiniciar
+                </button>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary" id="back-btn" disabled>
+                  <i class="bi bi-arrow-left me-2"></i>Atrás
+                </button>
+                <button type="button" class="btn btn-primary" id="next-btn" disabled>Next</button>
+                <button type="button" class="btn btn-success d-none" id="submit-btn" disabled>
+                  <i class="bi bi-search me-2"></i>Buscar tarifas
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div id="results-section" class="row mt-4 d-none">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Vehículos Disponibles</h5>
+            </div>
+            <div class="card-body">
+              <div id="loading-results" class="text-center d-none">
+                <div class="spinner-border" role="status">
+                  <span class="visually-hidden">Cargando...</span>
+                </div>
+                <p class="mt-2">Buscando vehículos...</p>
+              </div>
+              
+              <div id="no-vehicles-message" class="alert alert-info d-none" role="alert">
+                <i class="bi bi-info-circle me-2"></i>
+                No se encontraron vehículos para las condiciones seleccionadas.
+              </div>
+              
+                    <div id="vehicles-table-container" class="d-none">
+                      <div class="card mb-3">
+                        <div class="card-header">
+                          <h6 class="card-title mb-0">Filtros Aplicados</h6>
+                        </div>
+                        <div class="card-body">
+                          <div class="row" id="applied-filters">
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div class="table-responsive">
+                        <table id="prices_table" class="table table-hover">
+                          <thead>
+                            <tr>
+                              <th scope="col">Categoría</th>
+                              <th scope="col" class="text-right">1</th>
+                              <th scope="col" class="text-right">2</th>
+                              <th scope="col" class="text-right">4</th>
+                              <th scope="col" class="text-right">8</th>
+                              <th scope="col" class="text-right">15</th>
+                              <th scope="col" class="text-right">30</th>
+                            </tr>
+                          </thead>
+                          <tbody id="vehicles-table-body">
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+<script src="/api-service.js"></script>
+<script src="/ui-manager.js"></script>
+<script src="/step-manager.js"></script>
+<script src="/results-display.js"></script>
+<script src="/dashboard.js"></script>

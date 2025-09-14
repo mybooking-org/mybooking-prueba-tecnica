@@ -1,0 +1,7 @@
+category_code,rental_location_name,rate_type_name,season_name,units,price,time_measurement
+A,Barcelona,Estándar,Alta,1,60.00,2
+A,Barcelona,Estándar,Alta,2,55.00,2
+A,Barcelona,Estándar,Media,4,35.00,2
+B,Barcelona,Estándar,Media-Baja,8,50.00,2
+C,Barcelona,Estándar,,1,110.00,2
+A,Menorca,Estándar,Baja,15,3.33,2
